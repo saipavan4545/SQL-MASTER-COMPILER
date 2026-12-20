@@ -1,0 +1,95 @@
+SQL Master Compiler
+An online SQL compiler and practice playground that runs entirely in your browser. Import your own data, design tables, write SQL queries and see real results instantly — free, with no sign-up and no server.
+
+Live site: https://<your-username>.github.io/<repository-name>/
+
+Features
+Page 1 — Data Setup
+Import data
+Upload one or more CSV / TSV files (drag & drop or file picker)
+Paste CSV or tab-separated data (for example, copied from Excel)
+Load a ready-made practice database
+Open an existing SQLite database (.db, .sqlite) or run a .sql script
+Preview before loading — first 5 rows, auto-detected column types (editable), choose table name and replace / append mode
+Table structure — columns, data types, primary keys, foreign keys, unique columns, nullable and default values
+Manage tables — add a table with a visual column builder, view data, edit rows inline, add columns, rename, delete, show the CREATE script
+Export — download the whole database (.db) or export it as a .sql script
+Reset All Data with confirmation
+Page 2 — SQL Workspace
+Full-width SQL editor with syntax highlighting and line numbers
+Autocomplete for keywords, functions, tables and columns (including alias.column)
+Run the whole script, the selected text, or the statement under the cursor
+Multiple statements in one run, with a separate tab for each result set
+Execution time, row counts, success and error messages
+Paginated results, copy to Excel and download as CSV
+Format SQL, undo / redo, comment toggle, saved queries and query history
+Schema panel — click a table or column to insert it into the editor
+One-click example queries (joins, second-highest salary, RANK, LAG, CTEs, duplicates and more)
+Light / dark theme and adjustable editor font size
+Practice Database
+Loaded automatically on first visit.
+
+Table	Rows	Good for practising
+Employees	50	WHERE, ORDER BY, self-join on manager_id, NULL handling, duplicates
+Departments	6	JOINs, LEFT JOIN where a department has no employees
+Projects	10	Aggregates, date filters, CHECK constraints
+EmployeeProjects	75	Many-to-many joins, GROUP BY / HAVING, employees with no projects
+SalaryHistory	100	Window functions — LAG, LEAD, RANK, running totals
+A view, vw_EmployeeDetails, is also included.
+
+Supported SQL
+Category	Examples
+Basic queries	SELECT, DISTINCT, WHERE, ORDER BY, LIMIT
+Operators	IN, BETWEEN, LIKE, AND, OR, NOT, IS NULL
+Aggregations	COUNT, SUM, AVG, MIN, MAX, GROUP BY, HAVING
+Joins	INNER, LEFT, CROSS, SELF (RIGHT / FULL depend on the browser engine version)
+Subqueries	Scalar, correlated, nested, EXISTS
+Window functions	ROW_NUMBER, RANK, DENSE_RANK, NTILE, LAG, LEAD
+CTEs	WITH and WITH RECURSIVE
+Set operators	UNION, UNION ALL, INTERSECT, EXCEPT
+DDL	CREATE / ALTER / DROP TABLE, VIEW, INDEX, TRIGGER
+DML	INSERT, UPDATE, DELETE
+Transactions	BEGIN, COMMIT, ROLLBACK
+SQL Server (T-SQL) compatibility
+Common SQL Server syntax is translated automatically (can be turned off in Settings):
+
+TOP n · GETDATE() · SYSDATETIME() · LEN() · ISNULL() · LEFT() / RIGHT() · CHARINDEX() · DATEADD() · DATEDIFF() · YEAR() / MONTH() / DAY() · NEWID() · N'text' · BEGIN TRAN · GO · IDENTITY(1,1) · VARCHAR(MAX)
+
+Not supported: stored procedures, user-defined functions, MERGE, DECLARE variables and other features that need a real SQL Server.
+
+Keyboard Shortcuts
+Shortcut	Action
+Ctrl + Enter	Run query
+Ctrl + Shift + Enter	Run selected text / current statement
+Ctrl + Space	Show suggestions
+Ctrl + /	Comment / uncomment lines
+Ctrl + Shift + F	Format SQL
+Ctrl + S	Save query
+Ctrl + Z / Ctrl + Y	Undo / Redo
+Tab	Indent
+Project Structure
+├── index.html                  # Home page (SQL Master Compiler landing page)
+├── sql-master-compiler.html    # The SQL compiler application
+└── README.md
+No build step, frameworks or dependencies to install.
+
+Deploy to GitHub Pages
+Create a new repository on GitHub.
+Upload index.html, sql-master-compiler.html and README.md to the root of the repository.
+Go to Settings → Pages.
+Under Build and deployment, choose Deploy from a branch, select main and / (root), then click Save.
+After a minute or two, the site is live at https://<your-username>.github.io/<repository-name>/.
+Run Locally
+Download the files and open index.html in any modern browser (Chrome, Edge, Firefox, Safari). An internet connection is needed on first load to fetch the SQL engine.
+
+How It Works
+SQL runs on SQLite compiled to WebAssembly via sql.js (v1.10.3), loaded from the jsDelivr CDN.
+All data stays in your browser — nothing is uploaded to a server.
+Your database, saved queries, history and settings are stored in the browser's local storage, so they remain after a refresh. Turn this off in Settings if you prefer.
+Roadmap
+ SQL practice exercises and challenges
+ Query execution plan viewer
+ Optional backend for full SQL Server (T-SQL) support
+ Shareable query links
+Author
+Sai Pavan Mothkuri
